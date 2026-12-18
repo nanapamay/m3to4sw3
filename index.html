@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบตรวจสอบเกณฑ์การเลือกแผนการเรียนต่อ ม.ปลาย</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 text-white shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-6 sm:py-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4 text-center md:text-left">
+                    <div class="bg-white/10 p-3.5 rounded-2xl backdrop-blur-sm border border-white/20 hidden sm:flex">
+                        <i class="fa-solid fa-graduation-cap text-3xl text-blue-200"></i>
+                    </div>
+                    <div>
+                        <span class="inline-block px-3 py-1 bg-blue-500/30 border border-blue-400/30 rounded-full text-xs font-medium text-blue-100 mb-2">
+                            ระบบคัดกรองคุณสมบัติเบื้องต้น (ม.3 ขึ้น ม.4)
+                        </span>
+                        <h1 class="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight">
+                            ระบบตรวจสอบเกณฑ์การเลือกแผนการเรียนต่อ ม.ปลาย
+                        </h1>
+                        <p class="text-blue-200 text-sm mt-1">
+                            เลือกประเภทกลุ่มผู้สมัครและกรอกผลการเรียนเพื่อตรวจสอบแผนการเรียนที่สามารถเลือกสมัครได้
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 sm:py-8 space-y-8">
+        
+        <!-- Step 1: Group Selection Tabs -->
+        <section>
+            <label class="block text-base sm:text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-users-rectangle text-blue-600"></i>
+                ขั้นตอนที่ 1 : เลือกกลุ่มประเภทการสมัครเรียน
+            </label>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5" id="groupSelectorContainer">
+                <!-- Group 1 Button -->
+                <button type="button" onclick="selectGroup('group1')" id="btn-group1"
+                    class="group-tab text-left p-4 rounded-2xl border-2 transition-all duration-200 flex items-start gap-3.5 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 font-bold text-base transition-colors icon-box">
+                        1
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold uppercase tracking-wider mb-0.5 badge-text">กลุ่มที่ 1</div>
+                        <h2 class="font-bold text-sm sm:text-base leading-snug title-text">นักเรียนห้องเรียนพิเศษเดิม (ม.ต้น)</h2>
+                        <p class="text-xs mt-1 desc-text">ต้องการศึกษาต่อห้องเรียนพิเศษ ม.ปลาย (แผน 1 - 3)</p>
+                    </div>
+                </button>
+
+                <!-- Group 2 Button -->
+                <button type="button" onclick="selectGroup('group2')" id="btn-group2"
+                    class="group-tab text-left p-4 rounded-2xl border-2 transition-all duration-200 flex items-start gap-3.5 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 font-bold text-base transition-colors icon-box">
+                        2
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold uppercase tracking-wider mb-0.5 badge-text">กลุ่มที่ 2</div>
+                        <h2 class="font-bold text-sm sm:text-base leading-snug title-text">นักเรียนห้องเรียนปกติเดิม (ม.ต้น)</h2>
+                        <p class="text-xs mt-1 desc-text">ต้องการศึกษาต่อห้องเรียนพิเศษ ม.ปลาย (แผน 1 - 3)</p>
+                    </div>
+                </button>
+
+                <!-- Group 3 Button -->
+                <button type="button" onclick="selectGroup('group3')" id="btn-group3"
+                    class="group-tab text-left p-4 rounded-2xl border-2 transition-all duration-200 flex items-start gap-3.5 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 font-bold text-base transition-colors icon-box">
+                        3
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold uppercase tracking-wider mb-0.5 badge-text">กลุ่มที่ 3</div>
+                        <h2 class="font-bold text-sm sm:text-base leading-snug title-text">แผนการเรียนตามหลักสูตรปกติ</h2>
+                        <p class="text-xs mt-1 desc-text">ระดับชั้นมัธยมศึกษาตอนปลาย (แผน 4 - 12)</p>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- Custom Alert / Notification Box -->
+        <div id="alertBox" class="hidden p-4 rounded-xl border flex items-center justify-between transition-all duration-300 shadow-sm">
+            <div class="flex items-center gap-3">
+                <i id="alertIcon" class="text-xl"></i>
+                <span id="alertMessage" class="font-medium text-sm sm:text-base"></span>
+            </div>
+            <button onclick="hideAlert()" class="text-current opacity-70 hover:opacity-100 p-1">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Step 2: Grade Input Form -->
+        <section>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-7">
+                <div class="border-b border-slate-100 pb-4 mb-5">
+                    <h2 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-pen-to-square text-blue-600"></i>
+                        ขั้นตอนที่ 2 : กรอกผลการเรียน
+                    </h2>
+                    <p id="formGroupSubtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">กรอกเกรดเฉลี่ยสะสม (GPAX) และเกรดเฉลี่ยรายวิชาตามเกณฑ์ของกลุ่มที่เลือก</p>
+                </div>
+
+                <form id="gradeForm" onsubmit="event.preventDefault(); evaluateGrades();" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- GPAX -->
+                        <div>
+                            <label for="gpax" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                เกรดเฉลี่ยรวม (GPAX) <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <input type="number" id="gpax" step="0.01" min="0" max="4" placeholder="0.00 - 4.00" required
+                                    class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-white transition-all text-slate-800 font-medium">
+                            </div>
+                        </div>
+
+                        <!-- วิทยาศาสตร์พื้นฐาน (ป้ายชื่อเปลี่ยนตามกลุ่ม) -->
+                        <div>
+                            <label for="science" id="label-science" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                วิทยาศาสตร์พื้นฐาน <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                    <i class="fa-solid fa-flask"></i>
+                                </div>
+                                <input type="number" id="science" step="0.01" min="0" max="4" placeholder="0.00 - 4.00" required
+                                    class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-white transition-all text-slate-800 font-medium">
+                            </div>
+                        </div>
+
+                        <!-- วิทยาการคำนวณ (ซ่อนอัตโนมัติในกลุ่มที่ 3) -->
+                        <div id="field-computing">
+                            <label for="computing" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                วิทยาการคำนวณ <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                    <i class="fa-solid fa-laptop-code"></i>
+                                </div>
+                                <input type="number" id="computing" step="0.01" min="0" max="4" placeholder="0.00 - 4.00" required
+                                    class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-white transition-all text-slate-800 font-medium">
+                            </div>
+                        </div>
+
+                        <!-- คณิตศาสตร์พื้นฐาน -->
+                        <div>
+                            <label for="math" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                คณิตศาสตร์พื้นฐาน <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                    <i class="fa-solid fa-square-root-variable"></i>
+                                </div>
+                                <input type="number" id="math" step="0.01" min="0" max="4" placeholder="0.00 - 4.00" required
+                                    class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-white transition-all text-slate-800 font-medium">
+                            </div>
+                        </div>
+
+                        <!-- ภาษาอังกฤษพื้นฐาน -->
+                        <div>
+                            <label for="english" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                ภาษาอังกฤษพื้นฐาน <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                    <i class="fa-solid fa-language"></i>
+                                </div>
+                                <input type="number" id="english" step="0.01" min="0" max="4" placeholder="0.00 - 4.00" required
+                                    class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-white transition-all text-slate-800 font-medium">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                        <button type="submit" 
+                            class="flex-1 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold py-3 px-6 rounded-xl shadow-md shadow-blue-600/20 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+                            ตรวจสอบผลการเรียนตามเกณฑ์
+                        </button>
+                        <button type="button" onclick="resetForm()" 
+                            class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold py-3 px-5 rounded-xl transition-all flex items-center justify-center gap-2" title="ล้างข้อมูล">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            <span>ล้างข้อมูล</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Step 3: Results & Criteria Overview -->
+        <section id="step3Section" class="space-y-5">
+            <div class="flex items-center justify-between">
+                <h2 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-clipboard-check text-blue-600"></i>
+                    ขั้นตอนที่ 3 : ผลการตรวจสอบเกณฑ์และแผนการเรียนที่สมัครได้
+                </h2>
+            </div>
+
+            <!-- Active Group Info Banner -->
+            <div id="groupInfoBanner" class="bg-blue-50/80 border border-blue-200/80 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-circle-info"></i>
+                </div>
+                <div>
+                    <h3 id="groupBannerTitle" class="font-bold text-blue-950 text-sm sm:text-base"></h3>
+                    <p id="groupBannerDesc" class="text-xs sm:text-sm text-blue-800/80 mt-0.5"></p>
+                </div>
+            </div>
+
+            <!-- Summary Banner (Hidden initially, shown after check) -->
+            <div id="summaryBanner" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800">สรุปผลการตรวจสอบสิทธิ์</h3>
+                        <p id="summaryText" class="text-sm text-slate-600 mt-1">ระบบได้จัดเรียงลำดับแผนการเรียนที่สามารถสมัครได้ไว้ด้านบนสุด</p>
+                    </div>
+                    <div id="eligibleBadge" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-sm shrink-0">
+                        <!-- Filled dynamically -->
+                    </div>
+                </div>
+                <!-- Disclaimer Notice -->
+                <div class="mt-4 pt-3.5 border-t border-slate-100 flex items-start gap-2.5 text-amber-800 bg-amber-50/90 border border-amber-200/80 rounded-xl p-3.5 text-xs sm:text-sm">
+                    <i class="fa-solid fa-triangle-exclamation text-amber-500 mt-0.5 shrink-0 text-base"></i>
+                    <p class="leading-relaxed">
+                        <strong>หมายเหตุ :</strong> ผลการตรวจสอบเป็นเพียงการคัดแผนการเรียนที่สามารถสมัครได้  ไม่ใช่ผลการยืนยันว่าจะมีสิทธิ์เข้าเรียน  การคัดเลือกนักเรียนเข้าเรียนเป็นไปตามลำดับผลคะแนนจากมากไปน้อยของนักเรียนทั้งหมดที่สมัครและผ่านเกณฑ์ที่กำหนด
+                    </p>
+                </div>
+            </div>
+
+            <!-- Plans Container -->
+            <div id="plansContainer" class="space-y-4">
+                <!-- Plan cards will be rendered here by JavaScript -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+        <div class="max-w-6xl mx-auto px-4 text-center text-sm text-slate-500">
+            <p>ระบบประเมินคุณสมบัติเบื้องต้นสำหรับการคัดเลือกเข้าศึกษาต่อระดับชั้นมัธยมศึกษาตอนปลาย</p>
+        </div>
+    </footer>
+
+    <!-- Disclaimer Modal Pop-up -->
+    <div id="disclaimerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 transform transition-all text-center">
+            <div class="w-16 h-16 rounded-full bg-amber-100 text-amber-500 flex items-center justify-center mx-auto mb-4 text-3xl shadow-inner">
+                <i class="fa-solid fa-circle-exclamation"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-800 mb-2">ข้อชี้แจงก่อนดูผลการตรวจสอบ</h3>
+            <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-4 mb-6">
+                <p class="text-slate-700 text-sm sm:text-base leading-relaxed font-medium">
+                    "ผลการตรวจสอบเป็นเพียงการคัดแผนการเรียนที่สามารถสมัครได้  ไม่ใช่ผลการยืนยันว่าจะมีสิทธิ์เข้าเรียน  การคัดเลือกนักเรียนเข้าเรียนเป็นไปตามลำดับผลคะแนนจากมากไปน้อยของนักเรียนทั้งหมดที่สมัครและผ่านเกณฑ์ที่กำหนด"
+                </p>
+            </div>
+            <button type="button" onclick="confirmAndShowResults()" 
+                class="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold py-3 px-5 rounded-xl shadow-md shadow-blue-600/20 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-check"></i>
+                รับทราบและดูผลการตรวจสอบ
+            </button>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        // ฐานข้อมูลเกณฑ์ทั้ง 3 กลุ่มตามข้อกำหนด
+        const GROUPS_DATA = {
+            group1: {
+                id: "group1",
+                title: "กลุ่มที่ 1 : นักเรียนห้องเรียนพิเศษเดิม (ม.ต้น) ต่อห้องเรียนพิเศษ (ม.ปลาย)",
+                shortTitle: "กลุ่มที่ 1 : ห้องเรียนพิเศษเดิม ➔ ห้องเรียนพิเศษ ม.ปลาย",
+                description: "ตรวจสอบเกณฑ์ 5 รายการ ได้แก่ GPAX, วิทยาศาสตร์พื้นฐาน, วิทยาการคำนวณ, คณิตศาสตร์พื้นฐาน และภาษาอังกฤษพื้นฐาน",
+                hasComputing: true,
+                subjectLabels: {
+                    gpax: "GPAX (เกรดเฉลี่ยรวม)",
+                    science: "วิทยาศาสตร์พื้นฐาน",
+                    computing: "วิทยาการคำนวณ",
+                    math: "คณิตศาสตร์พื้นฐาน",
+                    english: "ภาษาอังกฤษพื้นฐาน"
+                },
+                plans: [
+                    {
+                        id: 1,
+                        code: "แผนการเรียนที่ 1",
+                        name: "เตรียมแพทย์และวิทยาศาสตร์สุขภาพ",
+                        icon: "fa-stethoscope",
+                        criteria: { gpax: 3.00, science: 3.50, computing: null, math: 3.25, english: 3.50 }
+                    },
+                    {
+                        id: 2,
+                        code: "แผนการเรียนที่ 2",
+                        name: "เตรียมวิศวกรรมศาสตร์และปัญญาประดิษฐ์",
+                        icon: "fa-microchip",
+                        criteria: { gpax: 3.00, science: 3.25, computing: 3.25, math: 3.25, english: 3.00 }
+                    },
+                    {
+                        id: 3,
+                        code: "แผนการเรียนที่ 3",
+                        name: "เตรียมภาษาเพื่อการบริหารธุรกิจ",
+                        icon: "fa-briefcase",
+                        criteria: { gpax: 2.80, science: null, computing: null, math: 3.00, english: 3.00 }
+                    }
+                ]
+            },
+            group2: {
+                id: "group2",
+                title: "กลุ่มที่ 2 : นักเรียนห้องเรียนปกติเดิม (ม.ต้น) ต่อห้องเรียนพิเศษ (ม.ปลาย)",
+                shortTitle: "กลุ่มที่ 2 : ห้องเรียนปกติเดิม ➔ ห้องเรียนพิเศษ ม.ปลาย",
+                description: "ตรวจสอบเกณฑ์ 5 รายการ ได้แก่ GPAX, วิทยาศาสตร์พื้นฐาน, วิทยาการคำนวณ, คณิตศาสตร์พื้นฐาน และภาษาอังกฤษพื้นฐาน",
+                hasComputing: true,
+                subjectLabels: {
+                    gpax: "GPAX (เกรดเฉลี่ยรวม)",
+                    science: "วิทยาศาสตร์พื้นฐาน",
+                    computing: "วิทยาการคำนวณ",
+                    math: "คณิตศาสตร์พื้นฐาน",
+                    english: "ภาษาอังกฤษพื้นฐาน"
+                },
+                plans: [
+                    {
+                        id: 1,
+                        code: "แผนการเรียนที่ 1",
+                        name: "เตรียมแพทย์และวิทยาศาสตร์สุขภาพ",
+                        icon: "fa-stethoscope",
+                        criteria: { gpax: 3.50, science: 3.50, computing: null, math: 3.25, english: 3.50 }
+                    },
+                    {
+                        id: 2,
+                        code: "แผนการเรียนที่ 2",
+                        name: "เตรียมวิศวกรรมศาสตร์และปัญญาประดิษฐ์",
+                        icon: "fa-microchip",
+                        criteria: { gpax: 3.25, science: 3.25, computing: 3.25, math: 3.25, english: 3.00 }
+                    },
+                    {
+                        id: 3,
+                        code: "แผนการเรียนที่ 3",
+                        name: "เตรียมภาษาเพื่อการบริหารธุรกิจ",
+                        icon: "fa-briefcase",
+                        criteria: { gpax: 3.00, science: null, computing: null, math: 3.00, english: 3.00 }
+                    }
+                ]
+            },
+            group3: {
+                id: "group3",
+                title: "กลุ่มที่ 3 : แผนการเรียนตามหลักสูตรปกติ ระดับชั้นมัธยมศึกษาตอนปลาย",
+                shortTitle: "กลุ่มที่ 3 : แผนการเรียนตามหลักสูตรปกติ (ม.ปลาย)",
+                description: "ตรวจสอบเกณฑ์ 4 รายการ ได้แก่ GPAX, วิทยาศาสตร์พื้นฐาน (ไม่รวมวิทยาการคำนวณ), คณิตศาสตร์พื้นฐาน และภาษาอังกฤษพื้นฐาน",
+                hasComputing: false,
+                subjectLabels: {
+                    gpax: "GPAX (เกรดเฉลี่ยรวม)",
+                    science: "วิทยาศาสตร์พื้นฐาน (ไม่รวมวิทยาการคำนวณ)",
+                    math: "คณิตศาสตร์พื้นฐาน",
+                    english: "ภาษาอังกฤษพื้นฐาน"
+                },
+                plans: [
+                    {
+                        id: 4,
+                        code: "แผนการเรียนที่ 4",
+                        name: "เตรียมวิทยาศาสตร์สุขภาพ",
+                        icon: "fa-heart-pulse",
+                        criteria: { gpax: 3.00, science: 3.00, math: 3.00, english: 2.50 }
+                    },
+                    {
+                        id: 5,
+                        code: "แผนการเรียนที่ 5",
+                        name: "เตรียมวิศวกรรมศาสตร์",
+                        icon: "fa-gears",
+                        criteria: { gpax: 3.00, science: 2.75, math: 2.75, english: null }
+                    },
+                    {
+                        id: 6,
+                        code: "แผนการเรียนที่ 6",
+                        name: "เตรียมสถาปัตยกรรมศาสตร์",
+                        icon: "fa-compass-drafting",
+                        criteria: { gpax: 3.00, science: 2.75, math: 2.75, english: null }
+                    },
+                    {
+                        id: 7,
+                        code: "แผนการเรียนที่ 7",
+                        name: "เตรียมเศรษฐศาสตร์ บริหารและการบัญชี",
+                        icon: "fa-chart-line",
+                        criteria: { gpax: 2.75, science: null, math: 2.50, english: 2.50 }
+                    },
+                    {
+                        id: 8,
+                        code: "แผนการเรียนที่ 8",
+                        name: "เตรียมนิติศาสตร์-รัฐศาสตร์",
+                        icon: "fa-scale-balanced",
+                        criteria: { gpax: 2.50, science: null, math: null, english: 2.50 }
+                    },
+                    {
+                        id: 9,
+                        code: "แผนการเรียนที่ 9",
+                        name: "เตรียมนิเทศศาสตร์",
+                        icon: "fa-film",
+                        criteria: { gpax: 2.50, science: null, math: null, english: 2.50 }
+                    },
+                    {
+                        id: 10,
+                        code: "แผนการเรียนที่ 10",
+                        name: "เตรียมอักษรศาสตร์ มนุษย์ศาสตร์",
+                        icon: "fa-book-open",
+                        criteria: { gpax: 2.50, science: null, math: null, english: 2.50 }
+                    },
+                    {
+                        id: 11,
+                        code: "แผนการเรียนที่ 11",
+                        name: "เตรียมศิลปกรรมศาสตร์",
+                        icon: "fa-palette",
+                        criteria: { gpax: 2.25, science: null, math: null, english: null }
+                    },
+                    {
+                        id: 12,
+                        code: "แผนการเรียนที่ 12",
+                        name: "เตรียมวิทยาการกีฬา",
+                        icon: "fa-medal",
+                        criteria: { gpax: 2.25, science: null, math: null, english: null }
+                    }
+                ]
+            }
+        };
+
+        // สถานะกลุ่มที่เลือกปัจจุบัน
+        let currentGroupId = 'group1';
+        let hasEvaluated = false;
+        let pendingEvaluationData = null;
+
+        // ฟังก์ชันเปลี่ยนกลุ่มการสมัคร
+        function selectGroup(groupId) {
+            currentGroupId = groupId;
+            const group = GROUPS_DATA[groupId];
+            hideAlert();
+
+            // อัปเดตสไตล์ปุ่มแท็บเลือกกลุ่ม
+            ['group1', 'group2', 'group3'].forEach(id => {
+                const btn = document.getElementById(`btn-${id}`);
+                const iconBox = btn.querySelector('.icon-box');
+                const badgeText = btn.querySelector('.badge-text');
+                const titleText = btn.querySelector('.title-text');
+                const descText = btn.querySelector('.desc-text');
+
+                if (id === groupId) {
+                    btn.className = "group-tab text-left p-4 rounded-2xl border-2 border-blue-600 bg-blue-50/60 ring-2 ring-blue-500/20 transition-all duration-200 flex items-start gap-3.5 shadow-sm";
+                    iconBox.className = "w-10 h-10 rounded-xl flex items-center justify-center shrink-0 font-bold text-base bg-blue-600 text-white icon-box";
+                    badgeText.className = "text-xs font-bold uppercase tracking-wider mb-0.5 text-blue-600 badge-text";
+                    titleText.className = "font-bold text-sm sm:text-base leading-snug text-slate-900 title-text";
+                    descText.className = "text-xs mt-1 text-slate-600 desc-text";
+                } else {
+                    btn.className = "group-tab text-left p-4 rounded-2xl border-2 border-slate-200/80 bg-white hover:border-blue-300 hover:bg-slate-50 transition-all duration-200 flex items-start gap-3.5 shadow-sm";
+                    iconBox.className = "w-10 h-10 rounded-xl flex items-center justify-center shrink-0 font-bold text-base bg-slate-100 text-slate-600 icon-box";
+                    badgeText.className = "text-xs font-bold uppercase tracking-wider mb-0.5 text-slate-400 badge-text";
+                    titleText.className = "font-bold text-sm sm:text-base leading-snug text-slate-700 title-text";
+                    descText.className = "text-xs mt-1 text-slate-500 desc-text";
+                }
+            });
+
+            // อัปเดตแบนเนอร์ข้อมูลกลุ่ม
+            document.getElementById('groupBannerTitle').textContent = group.title;
+            document.getElementById('groupBannerDesc').textContent = group.description;
+
+            // ปรับฟอร์มกรอกเกรดตามกลุ่มที่เลือก
+            const labelScience = document.getElementById('label-science');
+            const fieldComputing = document.getElementById('field-computing');
+            const inputComputing = document.getElementById('computing');
+
+            labelScience.innerHTML = `${group.subjectLabels.science} <span class="text-red-500">*</span>`;
+
+            if (group.hasComputing) {
+                fieldComputing.classList.remove('hidden');
+                inputComputing.required = true;
+            } else {
+                fieldComputing.classList.add('hidden');
+                inputComputing.required = false;
+            }
+
+            // หากเคยกรอกเกรดไว้แล้ว ให้คำนวณผลลัพธ์ของกลุ่มใหม่ทันที (ถ้าข้อมูลครบ)
+            if (hasEvaluated && checkInputsFilled(group.hasComputing)) {
+                evaluateGrades(true);
+            } else {
+                hasEvaluated = false;
+                document.getElementById('summaryBanner').classList.add('hidden');
+                renderInitialPlans();
+            }
+        }
+
+        // ตรวจสอบว่าช่องที่จำเป็นถูกกรอกครบหรือไม่
+        function checkInputsFilled(requireComputing) {
+            const fields = ['gpax', 'science', 'math', 'english'];
+            if (requireComputing) fields.push('computing');
+            
+            return fields.every(id => {
+                const val = document.getElementById(id).value;
+                return val !== '' && !isNaN(parseFloat(val));
+            });
+        }
+
+        // ฟังก์ชันแสดงกล่องแจ้งเตือน (แทนการใช้ alert())
+        function showAlert(message, type = 'error') {
+            const alertBox = document.getElementById('alertBox');
+            const alertIcon = document.getElementById('alertIcon');
+            const alertMessage = document.getElementById('alertMessage');
+
+            alertBox.className = 'mb-6 p-4 rounded-xl border flex items-center justify-between transition-all duration-300 shadow-sm';
+            
+            if (type === 'error') {
+                alertBox.classList.add('bg-red-50', 'border-red-200', 'text-red-800');
+                alertIcon.className = 'fa-solid fa-circle-exclamation text-red-500 text-xl';
+            } else if (type === 'success') {
+                alertBox.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+                alertIcon.className = 'fa-solid fa-circle-check text-emerald-500 text-xl';
+            } else {
+                alertBox.classList.add('bg-blue-50', 'border-blue-200', 'text-blue-800');
+                alertIcon.className = 'fa-solid fa-circle-info text-blue-500 text-xl';
+            }
+
+            alertMessage.textContent = message;
+            alertBox.classList.remove('hidden');
+        }
+
+        function hideAlert() {
+            document.getElementById('alertBox').classList.add('hidden');
+        }
+
+        // แสดงผลการ์ดแผนการเรียนเริ่มต้น (ก่อนกรอกเกรด)
+        function renderInitialPlans() {
+            const group = GROUPS_DATA[currentGroupId];
+            const container = document.getElementById('plansContainer');
+            
+            container.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                    <h3 class="text-base font-bold text-slate-700 flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-blue-600"></i>
+                        เกณฑ์การรับสมัคร (${group.plans.length} แผนการเรียน)
+                    </h3>
+                    <span class="text-xs text-slate-500">กรอกเกรดในขั้นตอนที่ 2 ด้านบนเพื่อตรวจสอบสิทธิ์</span>
+                </div>
+            `;
+
+            group.plans.forEach(plan => {
+                const cardHtml = createPlanCardHTML(plan, null, null, group.subjectLabels);
+                container.insertAdjacentHTML('beforeend', cardHtml);
+            });
+        }
+
+        // ฟังก์ชันสร้าง HTML ของการ์ดแต่ละแผนการเรียน
+        function createPlanCardHTML(plan, evaluationResult, rankIndex, subjectLabels) {
+            const isEvaluated = evaluationResult !== null;
+            const isEligible = isEvaluated ? evaluationResult.isEligible : null;
+
+            // กำหนดสไตล์กรอบและป้ายสถานะตามผลการประเมิน
+            let cardBorderClass = "border-slate-200/80 bg-white";
+            let statusBadgeHtml = `<span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600">รอตรวจสอบเกรด</span>`;
+            let rankBadgeHtml = "";
+
+            if (isEvaluated) {
+                if (isEligible) {
+                    cardBorderClass = "border-emerald-300 bg-white ring-2 ring-emerald-500/20 shadow-md";
+                    statusBadgeHtml = `
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                            <i class="fa-solid fa-circle-check text-emerald-600"></i> ผ่านเกณฑ์ (สมัครได้)
+                        </span>
+                    `;
+                    rankBadgeHtml = `
+                        <div class="bg-emerald-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-tl-xl rounded-br-xl inline-block mb-2 shadow-sm">
+                            <i class="fa-solid fa-trophy mr-1 text-amber-300"></i> ลำดับที่ ${rankIndex} ที่สามารถเลือกสมัครได้
+                        </div>
+                    `;
+                } else {
+                    cardBorderClass = "border-slate-200 bg-slate-50/70 opacity-90";
+                    statusBadgeHtml = `
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200">
+                            <i class="fa-solid fa-circle-xmark text-rose-600"></i> ไม่ผ่านเกณฑ์
+                        </span>
+                    `;
+                }
+            }
+
+            // สร้างตารางเปรียบเทียบเกรดรายวิชา
+            let criteriaRowsHtml = '';
+            for (const [key, reqGrade] of Object.entries(plan.criteria)) {
+                const subjectName = subjectLabels[key];
+                const isNotUsed = reqGrade === null;
+                
+                let reqDisplay = isNotUsed 
+                    ? `<span class="text-slate-400 font-normal italic">ไม่นำมาคำนวณ</span>` 
+                    : `<span class="font-semibold text-slate-700">≥ ${reqGrade.toFixed(2)}</span>`;
+
+                let userDisplay = `<span class="text-slate-400">-</span>`;
+                let rowStatusIcon = `<span class="text-slate-300"><i class="fa-solid fa-minus"></i></span>`;
+                let rowBg = "";
+
+                if (isEvaluated) {
+                    const userGrade = evaluationResult.userGrades[key];
+                    const detail = evaluationResult.details[key];
+
+                    if (isNotUsed) {
+                        userDisplay = `<span class="text-slate-500">${userGrade.toFixed(2)}</span>`;
+                        rowStatusIcon = `<span class="text-xs px-2 py-0.5 rounded bg-slate-200/70 text-slate-600 font-medium">ไม่คำนวณ</span>`;
+                    } else {
+                        if (detail.passed) {
+                            userDisplay = `<span class="font-bold text-emerald-600">${userGrade.toFixed(2)}</span>`;
+                            rowStatusIcon = `<span class="text-emerald-600 font-bold text-sm"><i class="fa-solid fa-check"></i> ผ่าน</span>`;
+                            rowBg = "bg-emerald-50/40";
+                        } else {
+                            const diff = (reqGrade - userGrade).toFixed(2);
+                            userDisplay = `<span class="font-bold text-rose-600">${userGrade.toFixed(2)}</span> <span class="text-[11px] text-rose-500">(ขาด ${diff})</span>`;
+                            rowStatusIcon = `<span class="text-rose-600 font-bold text-sm"><i class="fa-solid fa-xmark"></i> ไม่ถึงเกณฑ์</span>`;
+                            rowBg = "bg-rose-50/50";
+                        }
+                    }
+                }
+
+                criteriaRowsHtml += `
+                    <tr class="border-b border-slate-100 last:border-0 ${rowBg}">
+                        <td class="py-2.5 px-3 text-sm text-slate-700">${subjectName}</td>
+                        <td class="py-2.5 px-3 text-sm text-center whitespace-nowrap">${reqDisplay}</td>
+                        ${isEvaluated ? `
+                            <td class="py-2.5 px-3 text-sm text-center whitespace-nowrap">${userDisplay}</td>
+                            <td class="py-2.5 px-3 text-center whitespace-nowrap">${rowStatusIcon}</td>
+                        ` : ''}
+                    </tr>
+                `;
+            }
+
+            return `
+                <div class="rounded-2xl border ${cardBorderClass} transition-all duration-300 overflow-hidden">
+                    ${rankBadgeHtml}
+                    <div class="p-5 sm:p-6 ${rankBadgeHtml ? 'pt-2' : ''}">
+                        <!-- Card Header -->
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${isEvaluated && !isEligible ? 'bg-slate-200 text-slate-500' : 'bg-blue-50 text-blue-600 border border-blue-100'}">
+                                    <i class="fa-solid ${plan.icon} text-lg"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-bold uppercase tracking-wider ${isEvaluated && !isEligible ? 'text-slate-500' : 'text-blue-600'}">
+                                        ${plan.code}
+                                    </div>
+                                    <h3 class="text-base sm:text-lg font-bold text-slate-800 leading-snug">
+                                        ${plan.name}
+                                    </h3>
+                                </div>
+                            </div>
+                            <div class="shrink-0 self-start sm:self-center">
+                                ${statusBadgeHtml}
+                            </div>
+                        </div>
+
+                        <!-- Criteria Table -->
+                        <div class="mt-4 bg-slate-50/80 rounded-xl border border-slate-200/60 overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-100/80 border-b border-slate-200/80 text-xs font-semibold text-slate-600">
+                                        <th class="py-2 px-3">เกณฑ์รายวิชา</th>
+                                        <th class="py-2 px-3 text-center">เกณฑ์ขั้นต่ำ</th>
+                                        ${isEvaluated ? `
+                                            <th class="py-2 px-3 text-center">เกรดของคุณ</th>
+                                            <th class="py-2 px-3 text-center">ผลการประเมิน</th>
+                                        ` : ''}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${criteriaRowsHtml}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ฟังก์ชันหลักในการตรวจสอบเกรดและจัดเรียงลำดับผลลัพธ์
+        function evaluateGrades(skipModal = false) {
+            hideAlert();
+            const group = GROUPS_DATA[currentGroupId];
+
+            // ดึงค่าจากฟอร์ม
+            const inputs = {
+                gpax: parseFloat(document.getElementById('gpax').value),
+                science: parseFloat(document.getElementById('science').value),
+                math: parseFloat(document.getElementById('math').value),
+                english: parseFloat(document.getElementById('english').value)
+            };
+
+            if (group.hasComputing) {
+                inputs.computing = parseFloat(document.getElementById('computing').value);
+            }
+
+            // ตรวจสอบความถูกต้องของข้อมูล (0.00 - 4.00)
+            for (const [key, val] of Object.entries(inputs)) {
+                if (isNaN(val) || val < 0 || val > 4) {
+                    showAlert(`กรุณากรอกเกรด "${group.subjectLabels[key]}" ให้ถูกต้อง (ค่าระหว่าง 0.00 ถึง 4.00)`, 'error');
+                    document.getElementById(key).focus();
+                    return;
+                }
+            }
+
+            // ประเมินผลแต่ละแผนการเรียนในกลุ่มที่เลือก
+            const evaluatedPlans = group.plans.map(plan => {
+                let isEligible = true;
+                let passedCount = 0;
+                let totalCriteriaCount = 0;
+                const details = {};
+
+                for (const [subject, reqGrade] of Object.entries(plan.criteria)) {
+                    const userGrade = inputs[subject];
+                    if (reqGrade === null) {
+                        details[subject] = { passed: true, notUsed: true };
+                    } else {
+                        totalCriteriaCount++;
+                        // ป้องกันปัญหาทศนิยมคลาดเคลื่อนใน JavaScript
+                        const passed = Math.round(userGrade * 100) >= Math.round(reqGrade * 100);
+                        details[subject] = { passed: passed, notUsed: false };
+                        
+                        if (passed) {
+                            passedCount++;
+                        } else {
+                            isEligible = false;
+                        }
+                    }
+                }
+
+                return {
+                    plan: plan,
+                    evaluation: {
+                        isEligible,
+                        passedCount,
+                        totalCriteriaCount,
+                        userGrades: inputs,
+                        details
+                    }
+                };
+            });
+
+            // จัดเรียงลำดับผลลัพธ์:
+            // 1. แผนที่ "ผ่านเกณฑ์" ขึ้นก่อนแผนที่ "ไม่ผ่านเกณฑ์"
+            // 2. ในกลุ่มที่ผ่านเกณฑ์ เรียงตามลำดับแผนการเรียน (เช่น แผน 1 -> 2 -> 3 หรือ แผน 4 -> 12)
+            // 3. ในกลุ่มที่ไม่ผ่านเกณฑ์ เรียงตามจำนวนวิชาที่ผ่านเกณฑ์มากที่สุดขึ้นก่อน แล้วตามด้วยลำดับแผน
+            evaluatedPlans.sort((a, b) => {
+                if (a.evaluation.isEligible !== b.evaluation.isEligible) {
+                    return a.evaluation.isEligible ? -1 : 1;
+                }
+                if (!a.evaluation.isEligible && !b.evaluation.isEligible) {
+                    if (b.evaluation.passedCount !== a.evaluation.passedCount) {
+                        return b.evaluation.passedCount - a.evaluation.passedCount;
+                    }
+                }
+                return a.plan.id - b.plan.id;
+            });
+
+            // เก็บข้อมูลผลลัพธ์ที่คำนวณเสร็จแล้วไว้แสดงผล
+            pendingEvaluationData = {
+                group: group,
+                evaluatedPlans: evaluatedPlans
+            };
+
+            if (skipModal) {
+                renderEvaluationResults();
+            } else {
+                document.getElementById('disclaimerModal').classList.remove('hidden');
+            }
+        }
+
+        // ฟังก์ชันกดรับทราบใน Pop-up เพื่อแสดงผลลัพธ์
+        function confirmAndShowResults() {
+            document.getElementById('disclaimerModal').classList.add('hidden');
+            renderEvaluationResults();
+        }
+
+        // ฟังก์ชันแสดงผลการประเมินลงบนหน้าจอ
+        function renderEvaluationResults() {
+            if (!pendingEvaluationData) return;
+
+            hasEvaluated = true;
+            const { group, evaluatedPlans } = pendingEvaluationData;
+
+            // อัปเดตส่วนสรุปผล (Summary Banner)
+            const eligiblePlans = evaluatedPlans.filter(item => item.evaluation.isEligible);
+            const summaryBanner = document.getElementById('summaryBanner');
+            const summaryText = document.getElementById('summaryText');
+            const eligibleBadge = document.getElementById('eligibleBadge');
+
+            summaryBanner.classList.remove('hidden');
+
+            if (eligiblePlans.length > 0) {
+                summaryText.innerHTML = `ใน <strong>${group.shortTitle}</strong> คุณมีคุณสมบัติผ่านเกณฑ์จำนวน <strong class="text-emerald-700">${eligiblePlans.length} แผนการเรียน</strong> (จากทั้งหมด ${group.plans.length} แผน) เรียงตามลำดับที่สามารถสมัครได้ดังนี้`;
+                eligibleBadge.className = "inline-flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-sm shrink-0 bg-emerald-100 text-emerald-800 border border-emerald-200";
+                eligibleBadge.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600"></i> สมัครได้ ${eligiblePlans.length} แผน`;
+            } else {
+                summaryText.innerHTML = `ผลการเรียนของคุณยังไม่ผ่านเกณฑ์ขั้นต่ำของแผนการเรียนใน <strong>${group.shortTitle}</strong> กรุณาตรวจสอบรายละเอียดรายวิชาด้านล่าง หรือลองตรวจสอบกลุ่มการสมัครอื่น`;
+                eligibleBadge.className = "inline-flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-sm shrink-0 bg-rose-100 text-rose-800 border border-rose-200";
+                eligibleBadge.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600"></i> ยังไม่ผ่านเกณฑ์`;
+            }
+
+            // แสดงผลการ์ดแผนการเรียนที่จัดลำดับแล้ว
+            const container = document.getElementById('plansContainer');
+            container.innerHTML = `
+                <div class="flex items-center justify-between mb-2">
+                    <h3 class="text-base font-bold text-slate-700 flex items-center gap-2">
+                        <i class="fa-solid fa-ranking-star text-blue-600"></i>
+                        ผลการประเมินและลำดับแผนการเรียนที่สมัครได้
+                    </h3>
+                </div>
+            `;
+
+            let eligibleRankCounter = 1;
+            evaluatedPlans.forEach(item => {
+                const rank = item.evaluation.isEligible ? eligibleRankCounter++ : null;
+                const cardHtml = createPlanCardHTML(item.plan, item.evaluation, rank, group.subjectLabels);
+                container.insertAdjacentHTML('beforeend', cardHtml);
+            });
+
+            // เลื่อนหน้าจอไปยังส่วนแสดงผลขั้นตอนที่ 3 อย่างนุ่มนวล
+            document.getElementById('step3Section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ฟังก์ชันล้างข้อมูลฟอร์ม
+        function resetForm() {
+            hideAlert();
+            hasEvaluated = false;
+            pendingEvaluationData = null;
+            document.getElementById('gradeForm').reset();
+            document.getElementById('summaryBanner').classList.add('hidden');
+            renderInitialPlans();
+        }
+
+        // เริ่มต้นทำงานเมื่อโหลดหน้าเว็บเสร็จ
+        window.onload = function() {
+            selectGroup('group1');
+        };
+    </script>
+</body>
+</html>
